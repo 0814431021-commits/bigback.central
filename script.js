@@ -1,40 +1,29 @@
-console.log();
-// Get all the filters buttons
-let filterButttons = document.querySelectorAll('.filter-btn');
-let resturantCards =  document.querySelectorAll('.resturant-card');
-// Add click listeners to all filter buttons
-function setupFilters('addEventListener') {
-    // Well add code in to make filters work
+// Get all filter buttons
+let filterButtons = document.querySelectorAll('.filter-btn');
+
+// Add click event to each button
+for (let i = 0; i < filterButtons.length; i++) {
+    filterButtons[i].addEventListener('click', filterClick)
 }
 
-// Call the function when page loads
-setupFilters('addEventListener');
+function filterClick() {
+    // Remove active class from all buttons
+        for (let j = 0; j < filterButtons.length; j++) {
+            filterButtons[j].classList.remove('active');
+        }
+        // Add active class to clicked button
+        this.classList.add('active');
+}
 
-// Array of restrurant objects
+// Array of restaurants objects
 let restaurants = [
     {
-    name: "Maria Secret Tacos",
-    priceRange: "3-5",
-    foodType: "Tacos",
-    hours: "late",
-    rating: "4.8",
-    location: "Underground parkinglot, 5th St"
-    },
-    {
-        name: "Midnight Noodle house",
-        priceRange: "6-15",
-        foodType: "Asian Cuisine",
-        hours: "late",
-        ratings: "4.6",
-        location: "Basement entrance, Main Ave ",
-    },
-    {
-        name: "Tony's Slice Spot",
-        priceRange: "3-5",
-        foodType: "Mexican Cuisine",
-        hours: "late",
-        ratings: "4.2",
-        location: "FoodTruck, rotaiting locations "
+        name: "Maria Secret Tacos",
+        priceRange: "under5",
+        catgory: "tacos",
+        rating: 4.8,
+        location: "Underground parking lot, 5th St",
+        description: "Best al pastor in the city, no cap 🌮",
+        tags:["Late Night", 
     }
-
 ]
