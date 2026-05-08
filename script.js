@@ -29,9 +29,9 @@ let restaurants = [
     {
         name: "Midnight Noodle House",
         priceRange: "over5",
-        catagory: "noodles"
+        catagory: "noodles",
         rating: 4.6,
-        location: "Basment entrance, Main ave"
+        location: "Basment entrance, Main ave",
          description: "Open till 3AM, perfect late night eats 🍜",
         tags: ["24/7", "Spicy"],
         image: "https://via.placeholder.com/300x200/f7931e/ffffff?text=Ramen+$8",
@@ -52,12 +52,55 @@ let restaurants = [
     }
     
 ];
- function fiterResturants(filterType) {
+ 
+function fiterResturants(filterType) {
     let filterdRestauants []
 
-    for(let i = 0; i < restaurants.length)
- }
- 
-        
+    for(let i = 0; i < restaurants.length; i++) {
+        if(filterType === 'all'|| restaurants[i].priceRange === filterType) {
+            filterdRestauants.push(restaurants[i]);
+        }
     }
-]
+    return filterdRestauants;
+}
+
+function displayRestaurants(restaurantList) {
+    let restaurantSection = document.querySelector('h3');
+    
+    let tilte = restaurantSection.querySelector('h3');
+    restaurantSection.innerHTML = '';
+    restaurantSection.appendChild(title);
+
+    for(let i = 0; i <restaurantList.length; i++) {
+        let card = document.createElement('div');
+        card.classList.add ('restaurant-card');
+
+
+        let bookmarkIcon ='🤍';
+        if(restaurantList.bookmarked === ture) {
+            bookmarkIcon ='❤️';
+        }
+}
+
+function filterClick() {
+    for (let j = 0; j < filterButtons.length; j++); {
+        filterButtons[j].classList.remove('active');
+    }
+    this.classlist.add('active');
+
+    let buttonText = this.innerText;
+    let filter = {}
+
+    if (buttonText.includeds('all')) {
+        let filterd = (restaurants);
+     } else if (buttonText,includes('Under %')) {
+        filterd = filterRestaurants('under5')
+        displayRestaurants(filterd);
+    }
+
+
+    card.innerHTML = '<div class="bookmark-btn">' +bookmarkIcon + '</div>' +
+        '<div class"food-image"' +
+        'img srrc="' + restaurant.image + '"alt="' + restaurant.name + '">'
+}  
+}
